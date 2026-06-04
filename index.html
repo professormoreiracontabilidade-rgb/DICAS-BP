@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art. 176 - Lei 6.404/76</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #061a33;
+  color: #ffffff;
+}
+
+.app {
+  max-width: 430px;
+  margin: auto;
+  min-height: 100vh;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+header {
+  text-align: center;
+  background: #08264d;
+  padding: 18px 12px;
+  border-radius: 18px;
+  border: 2px solid #4da3ff;
+  margin-bottom: 15px;
+}
+
+header h1 {
+  font-size: 24px;
+  margin: 0;
+  color: #ffffff;
+}
+
+header p {
+  font-size: 16px;
+  margin: 8px 0 0;
+  color: #cce6ff;
+}
+
+.card {
+  background: #ffffff;
+  color: #061a33;
+  border-radius: 22px;
+  padding: 22px;
+  min-height: 520px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.35);
+  border: 4px solid #4da3ff;
+}
+
+.card h2 {
+  font-size: 26px;
+  margin-top: 0;
+  color: #003366;
+  text-align: center;
+}
+
+.card h3 {
+  font-size: 22px;
+  color: #004c99;
+}
+
+.card p, .card li {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+ul {
+  padding-left: 25px;
+}
+
+.destaque {
+  background: #e6f3ff;
+  border-left: 6px solid #0066cc;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+.botoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+button {
+  flex: 1;
+  padding: 14px 8px;
+  border: none;
+  border-radius: 14px;
+  background: #0077cc;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #005fa3;
+}
+
+button.reiniciar {
+  background: #ff4d4d;
+}
+
+.contador {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 18px;
+  color: #cce6ff;
+}
+
+footer {
+  text-align: center;
+  font-size: 14px;
+  color: #cce6ff;
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <h1>CURSO DE CONTABILIDADE</h1>
+  <p>Professor Moreira</p>
+  <p>Art. 176 da Lei 6.404/76</p>
+</header>
+
+<div class="contador" id="contador"></div>
+
+<main class="card" id="conteudo"></main>
+
+<div class="botoes">
+  <button onclick="voltar()">⬅ Voltar</button>
+  <button onclick="reiniciar()" class="reiniciar">🔄 Reiniciar</button>
+  <button onclick="avancar()">Próximo ➡</button>
+</div>
+
+<footer>
+  Curso de Contabilidade Professor Moreira
+</footer>
+
+</div>
+
+<script>
+const telas = [
+{
+titulo: "🎯 Finalidade do Art. 176",
+texto: `
+<p>Ao fim de cada exercício social, a diretoria deverá elaborar as demonstrações financeiras da companhia.</p>
+<div class="destaque">Base: escrituração mercantil da companhia.</div>
+<p>Essas demonstrações devem mostrar com clareza:</p>
+<ul>
+<li>A situação do patrimônio;</li>
+<li>As mutações ocorridas no exercício.</li>
+</ul>
+`
+},
+{
+titulo: "📊 Demonstrações Obrigatórias",
+texto: `
+<p>Segundo o Art. 176, são demonstrações financeiras:</p>
+<ul>
+<li>Balanço Patrimonial;</li>
+<li>Demonstração dos Lucros ou Prejuízos Acumulados;</li>
+<li>Demonstração do Resultado do Exercício;</li>
+<li>Demonstração dos Fluxos de Caixa;</li>
+<li>Demonstração do Valor Adicionado, se companhia aberta.</li>
+</ul>
+`
+},
+{
+titulo: "1️⃣ Balanço Patrimonial",
+texto: `
+<p>O Balanço Patrimonial evidencia a posição patrimonial e financeira da companhia.</p>
+<div class="destaque">Mostra: Ativo, Passivo e Patrimônio Líquido.</div>
+<ul>
+<li>Ativo: bens e direitos;</li>
+<li>Passivo: obrigações;</li>
+<li>Patrimônio Líquido: capital próprio.</li>
+</ul>
+`
+},
+{
+titulo: "2️⃣ DLPA",
+texto: `
+<p>A Demonstração dos Lucros ou Prejuízos Acumulados mostra a movimentação dos lucros ou prejuízos acumulados.</p>
+<ul>
+<li>Saldo inicial;</li>
+<li>Ajustes de exercícios anteriores;</li>
+<li>Lucro ou prejuízo do exercício;</li>
+<li>Destinações do lucro;</li>
+<li>Saldo final.</li>
+</ul>
+<div class="destaque">A DLPA pode ser incluída na DMPL.</div>
+`
+},
+{
+titulo: "3️⃣ DRE",
+texto: `
+<p>A Demonstração do Resultado do Exercício evidencia o desempenho da empresa no período.</p>
+<ul>
+<li>Receitas;</li>
+<li>Custos;</li>
+<li>Despesas;</li>
+<li>Lucro ou prejuízo do exercício.</li>
+</ul>
+<div class="destaque">A DRE mostra se a empresa teve lucro ou prejuízo.</div>
+`
+},
+{
+titulo: "4️⃣ DFC",
+texto: `
+<p>A Demonstração dos Fluxos de Caixa evidencia as entradas e saídas de dinheiro.</p>
+<ul>
+<li>Atividades operacionais;</li>
+<li>Atividades de investimento;</li>
+<li>Atividades de financiamento.</li>
+</ul>
+<div class="destaque">Mostra a movimentação do caixa e equivalentes de caixa.</div>
+`
+},
+{
+titulo: "5️⃣ DVA",
+texto: `
+<p>A Demonstração do Valor Adicionado é obrigatória somente para companhia aberta.</p>
+<ul>
+<li>Mostra a riqueza gerada pela empresa;</li>
+<li>Mostra como essa riqueza foi distribuída.</li>
+</ul>
+<div class="destaque">Pegadinha: DVA não é obrigatória para todas as companhias.</div>
+`
+},
+{
+titulo: "🔄 Comparabilidade",
+texto: `
+<p>As demonstrações de cada exercício devem ser publicadas com a indicação dos valores correspondentes do exercício anterior.</p>
+<div class="destaque">Objetivo: permitir comparação entre os períodos.</div>
+<ul>
+<li>Exercício atual;</li>
+<li>Exercício anterior.</li>
+</ul>
+`
+},
+{
+titulo: "📦 Agrupamento de Contas",
+texto: `
+<p>As contas semelhantes podem ser agrupadas nas demonstrações financeiras.</p>
+<p>Pequenos saldos também podem ser agregados, desde que:</p>
+<ul>
+<li>A natureza seja indicada;</li>
+<li>Não ultrapassem 0,1 do respectivo grupo de contas.</li>
+</ul>
+<div class="destaque">0,1 equivale a 10% do grupo.</div>
+`
+},
+{
+titulo: "🚫 Designações Genéricas",
+texto: `
+<p>A lei proíbe o uso de nomes genéricos nas demonstrações.</p>
+<div class="destaque">Não pode usar expressões como:</div>
+<ul>
+<li>Diversas contas;</li>
+<li>Contas-correntes;</li>
+<li>Outras contas sem identificação adequada.</li>
+</ul>
+<p>A informação deve ser clara.</p>
+`
+},
+{
+titulo: "💰 Destinação dos Lucros",
+texto: `
+<p>As demonstrações financeiras devem registrar a destinação dos lucros.</p>
+<ul>
+<li>Com base na proposta dos órgãos da administração;</li>
+<li>No pressuposto de aprovação pela assembleia-geral.</li>
+</ul>
+<div class="destaque">A proposta aparece antes da aprovação definitiva.</div>
+`
+},
+{
+titulo: "📖 Notas Explicativas",
+texto: `
+<p>As demonstrações financeiras devem ser complementadas por notas explicativas.</p>
+<p>Também podem ser usados:</p>
+<ul>
+<li>Quadros analíticos;</li>
+<li>Demonstrações contábeis complementares.</li>
+</ul>
+<div class="destaque">Finalidade: esclarecer a situação patrimonial e os resultados.</div>
+`
+},
+{
+titulo: "📝 Base de Preparação",
+texto: `
+<p>As notas explicativas devem apresentar informações sobre:</p>
+<ul>
+<li>A base de preparação das demonstrações financeiras;</li>
+<li>As práticas contábeis selecionadas;</li>
+<li>As práticas aplicadas a negócios e eventos significativos.</li>
+</ul>
+`
+},
+{
+titulo: "📌 Informações Exigidas",
+texto: `
+<p>As notas explicativas devem divulgar informações exigidas pelas práticas contábeis adotadas no Brasil.</p>
+<div class="destaque">Quando essas informações não estiverem apresentadas em outra parte das demonstrações, devem aparecer nas notas.</div>
+`
+},
+{
+titulo: "➕ Informações Adicionais",
+texto: `
+<p>As notas explicativas também devem fornecer informações adicionais.</p>
+<p>Isso ocorre quando essas informações forem necessárias para uma apresentação adequada.</p>
+<div class="destaque">Nem tudo está no Balanço, na DRE ou na DFC. As notas completam a informação.</div>
+`
+},
+{
+titulo: "📊 Critérios de Avaliação",
+texto: `
+<p>As notas devem indicar os principais critérios de avaliação dos elementos patrimoniais.</p>
+<ul>
+<li>Estoques;</li>
+<li>Depreciação;</li>
+<li>Amortização;</li>
+<li>Exaustão;</li>
+<li>Provisões;</li>
+<li>Perdas prováveis no ativo.</li>
+</ul>
+`
+},
+{
+titulo: "🏢 Investimentos Relevantes",
+texto: `
+<p>As notas explicativas devem indicar os investimentos em outras sociedades quando relevantes.</p>
+<div class="destaque">Esse ponto aparece em questões envolvendo participações societárias.</div>
+`
+},
+{
+titulo: "📈 Novas Avaliações",
+texto: `
+<p>As notas devem indicar aumento de valor de elementos do ativo resultante de novas avaliações.</p>
+<div class="destaque">Atenção: a banca pode cobrar literalmente esse item.</div>
+`
+},
+{
+titulo: "⚖️ Ônus e Garantias",
+texto: `
+<p>As notas devem indicar:</p>
+<ul>
+<li>Ônus reais constituídos sobre elementos do ativo;</li>
+<li>Garantias prestadas a terceiros;</li>
+<li>Responsabilidades eventuais;</li>
+<li>Responsabilidades contingentes.</li>
+</ul>
+`
+},
+{
+titulo: "🏦 Obrigações a Longo Prazo",
+texto: `
+<p>As notas explicativas devem indicar, sobre obrigações a longo prazo:</p>
+<ul>
+<li>Taxa de juros;</li>
+<li>Datas de vencimento;</li>
+<li>Garantias.</li>
+</ul>
+<div class="destaque">Esse item é muito cobrado de forma literal.</div>
+`
+},
+{
+titulo: "📌 Capital Social",
+texto: `
+<p>As notas devem indicar informações sobre as ações do capital social.</p>
+<ul>
+<li>Número de ações;</li>
+<li>Espécies;</li>
+<li>Classes.</li>
+</ul>
+`
+},
+{
+titulo: "📈 Opções de Compra de Ações",
+texto: `
+<p>As notas explicativas devem indicar:</p>
+<ul>
+<li>Opções de compra de ações outorgadas;</li>
+<li>Opções de compra de ações exercidas no exercício.</li>
+</ul>
+<div class="destaque">Cuidado: a questão pode falar em stock options.</div>
+`
+},
+{
+titulo: "🔁 Ajustes de Exercícios Anteriores",
+texto: `
+<p>As notas explicativas devem indicar os ajustes de exercícios anteriores.</p>
+<div class="destaque">Esses ajustes estão relacionados ao art. 186, § 1º.</div>
+`
+},
+{
+titulo: "⏰ Eventos Subsequentes",
+texto: `
+<p>As notas explicativas devem indicar eventos subsequentes à data de encerramento do exercício.</p>
+<p>Devem ser divulgados quando tenham ou possam vir a ter efeito relevante sobre:</p>
+<ul>
+<li>A situação financeira;</li>
+<li>Os resultados futuros da companhia.</li>
+</ul>
+`
+},
+{
+titulo: "🚫 Dispensa da DFC",
+texto: `
+<p>A companhia fechada com patrimônio líquido inferior a R$ 2.000.000,00 não é obrigada à elaboração e publicação da DFC.</p>
+<div class="destaque">Regra: companhia fechada + PL menor que R$ 2 milhões = dispensa da DFC.</div>
+`
+},
+{
+titulo: "🏛️ CVM",
+texto: `
+<p>A Comissão de Valores Mobiliários pode disciplinar de forma diversa o registro da destinação dos lucros.</p>
+<div class="destaque">Esse poder aparece no § 7º do Art. 176.</div>
+`
+},
+{
+titulo: "🎯 Pegadinhas de Prova",
+texto: `
+<ul>
+<li>DVA é obrigatória somente para companhia aberta;</li>
+<li>DFC pode ser dispensada para companhia fechada com PL inferior a R$ 2 milhões;</li>
+<li>Notas explicativas complementam as demonstrações;</li>
+<li>Não pode usar “diversas contas”;</li>
+<li>Valores do exercício anterior devem ser apresentados;</li>
+<li>Eventos subsequentes relevantes devem ser divulgados.</li>
+</ul>
+`
+},
+{
+titulo: "🧠 Macete Final",
+texto: `
+<p>Sequência das demonstrações do Art. 176:</p>
+<div class="destaque">BP → DLPA → DRE → DFC → DVA</div>
+<p>Macete:</p>
+<div class="destaque">B D D D V</div>
+<ul>
+<li>B = Balanço Patrimonial;</li>
+<li>D = DLPA;</li>
+<li>D = DRE;</li>
+<li>D = DFC;</li>
+<li>V = DVA.</li>
+</ul>
+`
+}
+];
+
+let atual = 0;
+
+function mostrarTela() {
+  const tela = telas[atual];
+  document.getElementById("conteudo").innerHTML = `
+    <h2>${tela.titulo}</h2>
+    ${tela.texto}
+  `;
+  document.getElementById("contador").innerText = 
+    "Tela " + (atual + 1) + " de " + telas.length;
+}
+
+function avancar() {
+  if (atual < telas.length - 1) {
+    atual++;
+    mostrarTela();
+  }
+}
+
+function voltar() {
+  if (atual > 0) {
+    atual--;
+    mostrarTela();
+  }
+}
+
+function reiniciar() {
+  atual = 0;
+  mostrarTela();
+}
+
+mostrarTela();
+</script>
+
+</body>
+</html>
